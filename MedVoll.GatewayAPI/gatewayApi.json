@@ -1,0 +1,61 @@
+// Aqui, definimos a configuração da Api Gateway, que será responsável pelo roteamento e comunicação entre
+// os serviços
+{
+  // Em GlobalConfiguration definimos as configurações globais e a url base e a porta, onde a GatewayAPI está atendendo
+  "GlobalConfiguration": {
+    "BaseUrl": "https://localhost:7121"
+  },
+  "Routes": [
+    {
+      // Downstream, define a configuração para o microsserviço
+      // Medicos Microservice
+      "DownstreamPathTemplate": "/api/medico/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7163
+        }
+      ],
+      // Upstream define a configuração do gateway
+      "UpstreamPathTemplate": "/gateway/medico/{everything}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
+      //"AuthenticationOptions": {
+      //  "AuthenticationProviderKey": "Bearer",
+      //  "AllowedScopes": [ "medvoll_api" ]
+      //}
+    },
+    {
+      "DownstreamPathTemplate": "/api/paciente/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7218
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/paciente/{everything}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
+      //"AuthenticationOptions": {
+      //  "AuthenticationProviderKey": "Bearer",
+      //  "AllowedScopes": [ "medvoll_api" ]
+      //}
+    },
+    {
+      "DownstreamPathTemplate": "/api/consulta/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7194
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/consulta/{everything}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Put", "Delete" ]
+      //"AuthenticationOptions": {
+      //  "AuthenticationProviderKey": "Bearer",
+      //  "AllowedScopes": [ "medvoll_api" ]
+      //}
+    }
+  ]
+}
